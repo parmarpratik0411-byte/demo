@@ -1,0 +1,8 @@
+{
+  "name": "Aurelia Bay — Waterfront Sky Residences",
+  "description": "Interactive 3D architectural real estate showcase for Aurelia Bay featuring a 24-story waterfront tower, facade elevation floor picker, 3D dollhouse floorplan cutaway, first-person room dive-ins, live availability stacking plan, EMI calculator, and private visit booking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

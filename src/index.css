@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-obsidian: #060913;
+  --color-slate-arch: #0e1525;
+  --color-gold: #d4af37;
+  --color-gold-light: #f5c77a;
+  --color-alabaster: #f8fafc;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #060913;
+    color: #f8fafc;
+    font-family: var(--font-sans);
+    overflow: hidden;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #f5c77a;
+    outline-offset: 2px;
+  }
+}
+
+/* Luxury frosted glass panel tuned to stay fast over WebGL canvases */
+.glass-panel {
+  background: rgba(10, 15, 29, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel-modal {
+  background: rgba(11, 16, 30, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 28px 80px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+/* Thin architectural scrollbar */
+.arch-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.arch-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+}
+.arch-scroll::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.35);
+  border-radius: 9999px;
+}
+.arch-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 199, 122, 0.55);
+}
+
+/* Custom range slider for EMI calculator */
+input[type="range"].gold-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.14);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].gold-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #f5c77a;
+  border: 2px solid #060913;
+  box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.6), 0 4px 12px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].gold-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type="range"].gold-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #f5c77a;
+  border: 2px solid #060913;
+  box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.6), 0 4px 12px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+
+/* Intro progress bar keyframe */
+@keyframes loaderProgress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-loader-progress {
+  transform-origin: left center;
+  animation: loaderProgress 1150ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-loader-progress,
+  .animate-fade-in-up {
+    animation: none !important;
+  }
+}
